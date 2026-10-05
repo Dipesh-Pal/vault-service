@@ -26,9 +26,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.nio.charset.StandardCharsets;
+import java.util.concurrent.TimeUnit;
 import java.util.Arrays;
-import java.util.Map;
 import java.util.UUID;
+import java.util.Map;
 
 @Slf4j
 @Service
@@ -108,7 +109,7 @@ public class VaultServiceImpl implements VaultService {
 
             Arrays.fill(decryptedPanBytes, (byte) 0);
 
-            return cardPaymentProcessor.charge(paymentProcessorRequest);
+            return cardPaymentProcessor.charge(paymentProcessorRequest).get(5, TimeUnit.SECONDS);
         } catch (Exception e) {
             log.warn("Vault charge failed, token={}*****", token.substring(0, 4));
             return new PaymentProcessorResponse.Failure("VAULT_CHARGE_FAILED", e.getMessage());

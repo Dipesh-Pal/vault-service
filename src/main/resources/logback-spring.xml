@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- Imports Spring Boot's default Logback config -->
+    <!-- Gives you console appender + Spring log level control -->
+    <include resource="org/springframework/boot/logging/logback/base.xml"/>
+
+    <!-- OTel appender — sends logs to OTel SDK -->
+    <!-- SDK forwards them to Loki via OTLP -->
+    <appender name="OTEL" class="io.opentelemetry.instrumentation.logback.appender.v1_0.OpenTelemetryAppender">
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>    <!-- from base.xml import -->
+        <appender-ref ref="OTEL"/>       <!-- sends to OTel SDK   -->
+    </root>
+</configuration>

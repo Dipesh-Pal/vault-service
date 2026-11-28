@@ -3,6 +3,8 @@ spring:
     name: vault-service
   config:
     import:
+      - optional:file:../distributed-razorpay-config/.env[.properties]
+      - optional:file:./distributed-razorpay-config/.env[.properties]
       - optional:file:./.env[.properties]
       - optional:file:../.env[.properties]
       - configserver:http://localhost:8888
